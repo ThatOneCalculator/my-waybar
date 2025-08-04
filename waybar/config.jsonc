@@ -1,0 +1,247 @@
+{
+	"layer": "top",
+	// Using margin-bottom with a negative value in order to reduce the space between Hyprland window and waybar
+	"margin-bottom": -20,
+	"margin-top": 4,
+	"modules-left": [
+		"custom/launcher",
+		"clock",
+		"niri/workspaces",
+		"niri/window"
+	],
+	"modules-center": ["image", "cava", "mpris"],
+	"modules-right": [
+		"tray",
+		"wireplumber",
+		"backlight",
+		//"custom/gsconnect",
+		"network",
+		"custom/notification",
+		"battery",
+		"power-profiles-daemon",
+		"gamemode",
+		"idle_inhibitor",
+		"custom/power"
+	],
+	"power-profiles-daemon": {
+		"format": "{icon}",
+		"tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+		"tooltip": true,
+		"format-icons": {
+			"default": "",
+			"performance": "",
+			"balanced": "",
+			"power-saver": ""
+		}
+	},
+	"wireplumber": {
+		"tooltip": true,
+		"format": "{icon} {volume}%",
+		"format-muted": "{icon} {volume}%",
+		"on-click": "swayosd-client --output-volume mute-toggle",
+		"on-click-right": "pwvucontrol",
+		"on-scroll-down": "swayosd-client --output-volume -2",
+		"on-scroll-up": "swayosd-client --output-volume +2",
+		"format-icons": {
+			"default": ["", "", ""]
+		}
+	},
+	"image": {
+		"exec": "~/.config/waybar/scripts/album_art.sh",
+		"size": 38,
+		"interval": 15
+	},
+	"mpris": {
+		"interval": 15,
+		"max-length": 24,
+		"format": "{player_icon} {title}",
+		"format-paused": "{status_icon} <i>{dynamic}</i>",
+		"on-click": "playerctl play-pause",
+		"scroll-step": 5.0,
+		"smooth-scrolling-threshold": 1,
+		"player-icons": {
+			"chromium": "",
+			"firefox": "",
+			"thorium": "",
+			"youtube": "",
+			"default": "",
+			"kdeconnect": "",
+			"mpv": "",
+			"spotify": "",
+			"vlc": "󰕼",
+			"tidal": "",
+			"tidal-hifi": ""
+		},
+		"status-icons": {
+			"paused": "",
+			"playing": "",
+			"stopped": ""
+		}
+		// "ignored-players": ["firefox"]
+	},
+	"network": {
+		// "interface": "wlp2*", // (Optional) To force the use of this interface
+		"format-wifi": "",
+		"format-ethernet": "",
+		"tooltip-format": "{essid} ({signalStrength}%)",
+		"format-linked": "{ifname} (No IP) ",
+		"format-disconnected": "",
+		"format-alt": "{ifname}: {ipaddr}/{cidr}",
+		"on-click-right": "iwmenu --launcher fuzzel -s 2"
+	},
+	"battery": {
+		"states": {
+			"good": 95,
+			"warning": 30,
+			"critical": 20
+		},
+		"format": "{icon} {capacity}%",
+		"format-charging": " {capacity}%",
+		"format-plugged": " {capacity}%",
+		"format-alt": "{time} {icon}",
+		"format-icons": ["", "", "", "", ""]
+	},
+	"backlight": {
+		"format": "{icon} {percent}%",
+		"on-scroll-down": "swayosd-client --brightness -2",
+		"on-scroll-up": "swayosd-client --brightness +2",
+		"format-icons": ["", "", "", "", ""]
+	},
+	"tray": {
+		"icon-size": 18,
+		"spacing": 10
+	},
+	"custom/clock": {
+		"format": " {}",
+		"exec": "date +'%I:%M'",
+		"interval": 1
+	},
+	"clock": {
+		"format": " {:%I:%M}",
+		"interval": 1,
+		"tooltip": true,
+		"tooltip-format": "{calendar}",
+		// "timezone": "America/Argentina/Buenos_Aires",
+		"calendar": {
+			"mode": "month",
+			"mode-mon-col": 3,
+			"format": {
+				"today": "<span color='#f6c177'>{}</span>"
+			}
+		}
+	},
+	"cpu": {
+		"interval": 15,
+		"format": " {}%",
+		"max-length": 10
+	},
+	"gamemode": {
+		"format": "{glyph}",
+		"glyph": "",
+		"use-icon": false,
+		"icon-spacing": 0,
+		"icon-size": 0,
+		"tooltip": true,
+		"tooltip-format": "Games running: {count}"
+	},
+	"memory": {
+		"interval": 30,
+		"format": " {}%",
+		"max-length": 10
+	},
+	"custom/launcher": {
+		"format": " ",
+		"on-click": "anyrun"
+	},
+	"custom/power": {
+		"format": "",
+		"on-click": "wlogout"
+	},
+	"custom/cava": {
+		"exec": "$HOME/.config/waybar/scripts/cava.sh"
+	},
+	"cava": {
+	        // "cava_config": "$XDG_CONFIG_HOME/cava/cava.conf",
+	        "framerate": 120,
+	        "autosens": 1,
+	        //"sensitivity": 5,
+	        "bars": 14,
+	        "lower_cutoff_freq": 50,
+	        "higher_cutoff_freq": 10000,
+	        "method": "pipewire",
+	        "source": "auto",
+	        "stereo": true,
+	        "reverse": false,
+	        "bar_delimiter": 0,
+	        "monstercat": true,
+	        "waves": false,
+	        "noise_reduction": 0.15,
+	        "input_delay": 2,
+	        "format-icons" : ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" ],
+	        "actions": {
+	            "on-click-right": "mode"
+	        }
+	    },
+	"idle_inhibitor": {
+		"format": "{icon}",
+		"format-icons": {
+			"activated": "",
+			"deactivated": ""
+		}
+	},
+	"custom/gsconnect": {
+		"format": " {}",
+		"escape": true,
+		"exec": "python3 $HOME/.config/waybar/scripts/gsconnect-status.py",
+		"return-type": "json",
+		"tooltip": "{tooltip}",
+		"interval": 30,
+		"on-click": "/usr/share/gnome-shell/extensions/gsconnect@andyholmes.github.io/gsconnect-preferences"
+	},
+	"niri/workspaces": {
+		"format": "{icon}",
+		"format-icons": {
+			// "active": "",
+			// "default": ""
+			"default": ""
+		}
+	},
+	"niri/window": {
+		"format": "{title}",
+		"icon": true,
+		"max-length": 32,
+		"icon-size": 20,
+		"rewrite": {
+			"(.*) — Mozilla Firefox": "$1",
+			"(.*) — Zen Browser": "$1",
+			"(.*) - Thorium": "$1",
+			"Google Calendar - (.*)": "Google Calendar",
+			"(.*) - Visual Studio Code": "$1",
+			"(.*) - Inertia": "🚀 #$1",
+			"(.*) — LibreOffice(.*)": "$1",
+			"(.*) — Tor Browser": "$1",
+			"(.*?)\\s*-": "$1",
+			"(.*?)\\s*—": "$1", // different dash char from above
+			"Webcord - (.*) \\((.*)\\)": "$2",
+			"\\*Webcord - (.*) \\((.*)\\)": "$2",
+			"^\\s*$": "Dialog"
+		}
+	},
+	"custom/notification": {
+		"tooltip": false,
+		"format": "{icon}",
+		"format-icons": {
+			"notification": "<span foreground='#ebbcba'></span>",
+			"none": "",
+			"default": "",
+			"dnd-notification": "",
+			"dnd-none": ""
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "swaync-client -t -sw",
+		"on-click-right": "swaync-client -d -sw",
+		"escape": true
+	}
+}
